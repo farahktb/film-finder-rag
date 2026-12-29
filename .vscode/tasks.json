@@ -1,0 +1,10 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    { "label": "0 - Setup", "type": "process", "command": "py", "args": ["setup_env.py"], "problemMatcher": [] },
+    { "label": "1 - Clean data", "type": "process", "command": "${workspaceFolder}/.venv/Scripts/python.exe", "args": ["-m", "src.clean_spark"], "problemMatcher": [] },
+    { "label": "2 - Ingest", "type": "process", "command": "${workspaceFolder}/.venv/Scripts/python.exe", "args": ["-m", "src.ingest"], "problemMatcher": [] },
+    { "label": "3 - Run app", "type": "process", "command": "${workspaceFolder}/.venv/Scripts/python.exe", "args": ["-m", "streamlit", "run", "app.py"], "isBackground": true, "problemMatcher": [] },
+    { "label": "4 - Tests", "type": "process", "command": "${workspaceFolder}/.venv/Scripts/python.exe", "args": ["-m", "pytest", "-q"], "problemMatcher": [] }
+  ]
+}

@@ -1,0 +1,13 @@
+.env
+.venv/
+.tools/
+data/raw/
+data/processed/
+logs/
+__pycache__/
+.pytest_cache/
+archive/
+.env.*
+!.env.example
+.streamlit/secrets.toml
+PLAN.md
