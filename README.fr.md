@@ -2,9 +2,17 @@
 
 *[Read in English](README.md)*
 
+![Démonstration de l'application](docs/demo.gif)
+
 Assistant RAG qui compare une idée d'histoire à 5 000 films. On écrit une idée en français, en anglais ou en arabe ; l'application trouve les films les plus proches, explique ce que le plus proche partage avec l'idée et propose trois loglines. L'interface existe en anglais (par défaut), en français et en arabe.
 
 **Stack :** PySpark · MongoDB Atlas Vector Search · LangChain · Gemini · sentence-transformers · Streamlit
+
+## Aperçu
+
+![Page de résultats](docs/results.png)
+
+![Interface en arabe](docs/arabic.png)
 
 ## Fonctionnement
 
@@ -28,7 +36,7 @@ Idée ─> reformulation (Gemini) ─> recherche vectorielle ┘
 | Version | Recherche directe | Avec reformulation |
 |---|---|---|
 | `paraphrase-multilingual-MiniLM-L12-v2`, passages de 80 mots | 11/20 | 10/20 |
-| `multilingual-e5-small`, passages de 200 mots | 12/20 | **14/20** |
+| `multilingual-e5-small`, passages de 200 mots | 12/20 | **15/20** |
 
 Détail par question : `eval/results.csv`. Le jeu est petit et a servi à choisir la version finale ; ces chiffres comparent les versions entre elles et ne garantissent pas une précision générale.
 
@@ -47,7 +55,7 @@ Le fichier `.env` est ignoré par Git : ne le publiez jamais. Le guide détaill�
 ## Limites
 
 - La recherche porte sur 5 000 films : un film connu peut être absent.
-- Environ 3 questions sur 10 du jeu de test ne retrouvent pas le film attendu.
+- 5 des 20 questions du jeu de test ne retrouvent pas le film attendu.
 - 34 886 lignes tiennent dans pandas ; PySpark est utilisé pour que le nettoyage puisse passer à plus grande échelle.
 - Les idées saisies sont envoyées à l'API Gemini.
 

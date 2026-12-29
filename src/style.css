@@ -8,7 +8,7 @@
 :root{--red:#9b1330;--dark:#2c040d;--yellow:#ffcf3f}
 
 /* page frame */
-[data-testid=stHeader],.stSkillsNudge{display:none}
+[data-testid=stHeader],[data-testid=InputInstructions],.stSkillsNudge{display:none}
 .stMainBlockContainer{max-width:none;padding:0}
 .stMainBlockContainer>.stVerticalBlock,.stMainBlockContainer>div>.stVerticalBlock{gap:0}
 .stApp,.stApp button,.stApp textarea,.stApp select,.stApp input,.stApp p,.stApp label,.stApp code{font-family:Readex,sans-serif}

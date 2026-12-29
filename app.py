@@ -163,7 +163,7 @@ def results_page() -> None:
         if clicked:
             try:
                 with st.spinner(t["writing"]):
-                    r["loglines"] = rag.loglines(r["idea"], movies)
+                    r["loglines"] = rag.loglines(r["idea"], movies, comparison["language"])
                 st.rerun()
             except (Exception, SystemExit) as e:
                 show_error(e)

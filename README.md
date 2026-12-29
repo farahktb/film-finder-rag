@@ -1,15 +1,53 @@
+<div align="center">
+
 # 🎬 Film Finder
 
-**Has your story been filmed before?** Describe a story idea in English, French or Arabic. Film Finder searches 5,000 film plots, shows the closest film, explains what it shares with your idea and what differs, then suggests three loglines to take the idea somewhere new.
+### Has your story been filmed before?
 
-*[Lire en français](README.fr.md)*
+Describe a story idea in English, French or Arabic.<br>
+Film Finder searches 5,000 film plots, shows the closest film,<br>
+explains what it shares with your idea and suggests three loglines to take it somewhere new.
 
-## What it does
+![Python](https://img.shields.io/badge/Python-3.11-9b1330)
+![PySpark](https://img.shields.io/badge/PySpark-3.5-9b1330)
+![MongoDB](https://img.shields.io/badge/MongoDB-Vector%20Search-9b1330)
+![LangChain](https://img.shields.io/badge/LangChain-RAG-9b1330)
+![Gemini](https://img.shields.io/badge/Gemini-structured%20output-9b1330)
+![Streamlit](https://img.shields.io/badge/Streamlit-app-9b1330)
 
-- **Searches by meaning, not by keywords.** "A janitor turns out to be a mathematical genius" finds *Good Will Hunting*.
-- **Works across languages.** The plots are in English, the idea can be in French or Arabic.
-- **Explains the match.** Gemini compares the idea with the retrieved plot excerpts and says when no film is really close.
-- **Interface in three languages**, with a full right-to-left layout for Arabic.
+[Tour](#a-quick-tour) · [How it works](#how-it-works) · [Results](#evaluation) · [Run it](#run-it-on-your-computer) · [Français](README.fr.md)
+
+<img src="docs/demo.gif" alt="Demo: typing an idea, the closest film, three loglines, the collection and the Arabic interface" width="900">
+
+</div>
+
+## A quick tour
+
+### Write your idea on the cinema screen
+
+Type it in any of the three languages, or start from an example.
+
+<img src="docs/search.png" alt="Search page: a cinema screen to write on, with seats in front" width="100%">
+
+### See the closest film, and why
+
+The search works by meaning, not by keywords: "a janitor who turns out to be a mathematical genius" finds *Good Will Hunting*. Gemini then compares the idea with the plot excerpts it was given, and says so when no film is really close.
+
+<img src="docs/results.png" alt="Results page: the closest film as a yellow ticket, the other films and three loglines" width="100%">
+
+### Take the idea somewhere new
+
+<img src="docs/loglines.png" alt="Three loglines written from the idea" width="100%">
+
+### Switch language in one click
+
+English, French and Arabic, with a full right-to-left layout.
+
+<img src="docs/arabic.png" alt="Results page in Arabic" width="100%">
+
+### Explore the collection
+
+<img src="docs/collection.png" alt="Films per decade and top genres" width="100%">
 
 ## How it works
 
@@ -39,9 +77,9 @@ flowchart LR
 | Version | Direct search | With query rewriting |
 |---|---|---|
 | `paraphrase-multilingual-MiniLM-L12-v2`, 80-word passages | 11/20 | 10/20 |
-| `multilingual-e5-small`, 200-word passages | 12/20 | **14/20** |
+| `multilingual-e5-small`, 200-word passages | 12/20 | **15/20** |
 
-Switching to a model trained for search helped, and query rewriting only paid off with that model. The set is small and was also used to choose the final version, so it compares versions rather than measuring general accuracy. Details per question are in [`eval/`](eval).
+Switching to a model trained for search helped, and query rewriting only paid off with that model. The set is small and was also used to choose the final version, so it compares versions rather than measuring general accuracy. Rewriting uses an LLM, so a new run can move the score by a question or so. Details per question are in [`eval/`](eval).
 
 ## Run it on your computer
 
@@ -115,12 +153,13 @@ src/evaluate.py      evaluation
 src/i18n.py          interface texts in three languages
 src/style.css        look of the app
 tests/  eval/        unit tests, evaluation questions and results
+tools/               takes the pictures of this page
 ```
 
 ## Limits
 
 - Only 5,000 films are searchable, up to 2017, so a well-known film can be missing.
-- In about 3 test questions out of 10, the expected film is not in the top 5.
+- In 5 of the 20 test questions, the expected film is not in the top 5.
 - 34,886 rows would fit in pandas. Spark is used so that the cleaning step can scale.
 - Ideas typed in the app are sent to the Gemini API.
 

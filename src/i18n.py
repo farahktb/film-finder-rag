@@ -1,4 +1,6 @@
 """Interface texts in English (default), French and Arabic."""
+import re
+
 LANGUAGES = {"en": "English", "fr": "Français", "ar": "العربية"}
 
 T = {
@@ -91,4 +93,26 @@ def genre(name: str, lang: str) -> str:
     """Translated genre, the dataset's own word if we have none, or nothing when it is unknown."""
     if not name or name == "unknown":
         return ""
-    return GENRES[name][list(LANGUAGES).index(lang)] if name in GENRES else name.capitalize()
+    column = list(LANGUAGES).index(lang)
+    if name in GENRES:
+        return GENRES[name][column]
+    parts = [p.strip() for p in name.replace("/", ",").split(",") if p.strip()]
+    if len(parts) > 1 and all(p in GENRES for p in parts):  # "drama, romance"
+        return ("، " if lang == "ar" else ", ").join(GENRES[p][column] for p in parts)
+    return name.capitalize()
+
+
+FRENCH = set("le la les un une des du de et en est dans qui que pour avec sur son sa ses au aux par ne pas se il elle "
+             "leur leurs ce cette ces mais ou où d l qu s n".split())
+ENGLISH = set("the a an and of to in is who that for with on his her their he she it by not from at as but or this into "
+              "when has have be are was".split())
+
+
+def detect_language(text: str) -> str:
+    """Language of a story idea: Arabic by its script, French or English by their most common words."""
+    letters = re.findall(r"[^\W\d_]", text)
+    if letters and sum("\u0600" <= c <= "\u06ff" for c in letters) > len(letters) / 2:
+        return "ar"
+    words = re.findall(r"[^\W\d_]+", text.lower())
+    french = sum(w in FRENCH for w in words) + len(re.findall(r"[éèêàùçœîôû]", text.lower()))
+    return "fr" if french > sum(w in ENGLISH for w in words) else "en"
